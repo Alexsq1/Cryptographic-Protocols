@@ -98,10 +98,19 @@ isPrime n
 	primality (p:ps) n
 	    | p > floor (sqrt (fromIntegral n)) = True
 	    | otherwise = (n `mod` p /= 0) && primality ps n
+-- todo: implement Miller-Rabin primality check
 
--- | Generate 2 primes
+-- | Generate 2 odd primes
 primeGeneration :: Int -- ^ First arbitrary index
 		-> Int -- ^ Second arbitrary index
 		-> (Integer, Integer)
-primeGeneration n m = (primes !! abs n, primes !! abs m) 
+--primeGeneration n m = (primes !! abs n, primes !! abs m) 
+primeGeneration n m = (prGen (abs n), prGen (abs m)) 
+
+-- | Generate the lowest odd prime >= of a given
+prGen :: Int -> Integer
+prGen n = head $ filter (\x -> x > 1 && isPrime x) [ini , end ..]
+    where
+        ini = fromIntegral (n + 1 - (mod n 2))
+        end = ini + 2
 
