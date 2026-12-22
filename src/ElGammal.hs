@@ -9,11 +9,15 @@ keyGeneration :: (Int, Integer)                     -- ^ Random numbers for prim
                 -> Integer                          -- ^ Selected secret key
                 -> (Integer, Integer, Integer)
 
-keyGeneration (primeGen, gPrev) sKey = (g, p, ga)
-    where
+keyGeneration (primeGen, gPrev) sKey 
+
         -- g=0 fails, g=1 is insecure because c=m
-        g = 2 + abs gPrev
+    | g <= 1 = keyGeneration (primeGen + 1, gPrev + 1) sKey
+    | otherwise = (g, p, ga)
+    where
         (p, _) = primeGeneration primeGen primeGen
+
+        g = (abs gPrev) `mod` p
         ga = powMod g sKey p
 
 
@@ -23,7 +27,7 @@ encrypt :: Integer                          -- ^ Seed
             -> Integer                      -- Message (insecure when m = 0 (mod p))
             -> (Integer, Integer)
 
-encrypt seed (g, p, ga) m = (powMod g b p , (powMod ga b p) * m `mod` p )
+encrypt seed (g, p, ga) m = (powMod g b p , (powMod ga b p) * m2 `mod` p )
     where
         m2 = m `mod` p
         b = abs seed `mod` p

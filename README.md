@@ -7,5 +7,6 @@ They are not implementations for real life, just for learning the mathematics be
 - Vigenere
 - RSA
 - Diffie-Hellman
+- ElGammal
 
 All the protocols are tested with property-based testing

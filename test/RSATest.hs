@@ -1,7 +1,6 @@
 module RSATest(rsaTest) where
 
 import Test.QuickCheck
-import Data.ShortWord(Word6)
 import Base64Test
 import RSA
 
