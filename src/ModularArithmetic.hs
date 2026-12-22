@@ -4,10 +4,14 @@ module ModularArithmetic(powMod, inv, primes, isPrime, primeGeneration) where
 
 import Prelude hiding (gcd)
 
+type Base = Integer
+type Exponent = Integer
+type Modulo = Integer
+
 -- | Efficient power in modulus. O(log e)
-powMod :: Integer  -- ^ Base
-	-> Integer -- ^ Exponent
-	-> Integer -- ^ Modulus
+powMod :: Base  -- ^ Base
+	-> Exponent -- ^ Exponent
+	-> Modulo -- ^ Modulo
 	-> Integer
 powMod base ex m
     -- Strange case: m = 1 (was returning 1, but every number is 0)
@@ -34,9 +38,9 @@ powMod base ex m
 -- | Calculates a particular solution (g, x, y) 
 -- of the diophantic equation a*x + b*y = g, where g = gcd(a,b).
 --
-diophantic :: Integer -- ^ a
-	-> Integer -- ^ b
-	-> (Integer, Integer, Integer)
+diophantic :: Integer       -- ^ a
+            -> Integer      -- ^ b
+            -> (Integer, Integer, Integer)
 
 -- a >= 0 	==> a * 1 + 0 * 0 = a
 -- a < 0 	==> a * (-1) + 0 * 0 = (-a)
@@ -69,8 +73,8 @@ diophantic a b =
 --
 
 
--- | Calculates the inverse in a modulus, if exists. Finds x s. t. a * x = 1 (mod m)
-inv :: Integer -- ^ m (modulus)
+-- | Calculates the inverse in a modulus, if exists. Finds x | a * x = 1 (mod m)
+inv :: Modulo -- ^ Modulo
 	-> Integer -- ^ a
 	-> Integer
 inv m a =

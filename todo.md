@@ -2,6 +2,7 @@
 
 - ElGammal
 - Sigma-protocols
+- Eliptic curves
 
 # PBT : start by correctness of all ciphers.
 
@@ -17,3 +18,7 @@
 - correctness of diophantic (g = gcd, equation), refactor gcd, inv -> DONE
 - isPrime => primes contains it -> DONE
 - phi correctness (num of primes, using takeWhile)?
+
+## Brute force cracking:
+- Factor semiprimes
+- Discrete logartithm
